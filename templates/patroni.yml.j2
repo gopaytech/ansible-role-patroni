@@ -31,9 +31,9 @@ restapi:
 {% if patroni_restapi_allowlist |d([], true) |length > 0 %}
   allowlist:
   {% for entry in patroni_restapi_allowlist %}
-    - {{ entry }}
+    - "{{ entry }}"
   {% endfor %}
-  allowlist_include_members: {{ patroni_restapi_allowlist_include_members |d(true, true) |lower }}
+  allowlist_include_members: {{ patroni_restapi_allowlist_include_members | bool | lower }}
 {% endif %}
 {% if patroni_restapi_certfile |d(None, true) and patroni_restapi_keyfile |d(None, true) %}
   certfile: {{ patroni_restapi_certfile }}
